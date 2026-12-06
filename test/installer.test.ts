@@ -6,7 +6,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { join } from 'node:path'
 import { checkIdempotent, runInstaller } from '@strutvane/framework/devkit'
 import { describe, expect, it } from 'vitest'
-import { MIGRATION_PATH } from '../src/history/migration-stub.ts'
+import { MIGRATION_PATH, MIGRATION_SOURCE } from '../src/history/migration-stub.ts'
 import { CONFIG_PATH, CONFIG_SOURCE } from '../src/install/config-stub.ts'
 import {
   addToConfigIndex,
@@ -56,7 +56,7 @@ describe('installer', () => {
     const result = await runInstaller(installer, { projectRoot: root })
     expect(result.committed).toBe(true)
     expect(read(root, CONFIG_PATH)).toBe(CONFIG_SOURCE)
-    expect(read(root, MIGRATION_PATH)).toContain("schema.create('health_check_results'")
+    expect(read(root, MIGRATION_PATH)).toBe(MIGRATION_SOURCE)
     const env = read(root, '.env')
     const token = /^HEALTH_CHECK_TOKEN=(.+)$/m.exec(env)?.[1] ?? ''
     expect(token.length).toBeGreaterThanOrEqual(32)

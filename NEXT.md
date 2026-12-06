@@ -1,4 +1,15 @@
-# NEXT: `@strutvane/health` (branch `fix/hardening-2026-11-20`)
+# NEXT: `@strutvane/health` (branch `fix/framework-0.3-0.4`)
+
+## Branch `fix/framework-0.3-0.4` (2026-12-06)
+
+Goal: install into framework 0.3 / 0.4 apps (0.2.0-next.1 declared `^0.2.0-next.0`: npm peer conflict, CLI exit 7).
+
+- Peer, `strutvane.compat` and `strutvane.framework` `^0.3.0 || ^0.4.0`; dev `@strutvane/framework` `^0.3.4` (lockfile from the registry).
+- **Fix:** the installer's migration creates `health_check_results` `{ internal: true, global: true }` (no generated API/screen/sidebar from `migrate`; one table per app with tenancy on). Test: replay in the real sandbox asserts both flags; installer test asserts the exact source.
+- Installer edits checked against a real 0.3 app's `bootstrap/providers.ts` and `config/index.ts`: both apply.
+- Changeset `framework-0-3-0-4.md` (minor). Note: `.changeset/pre.json` is in exit mode, so `changeset version` gives **0.2.0**, not 0.3.0.
+- Gate (Windows, Node 24.21.0, npm 11.19.0, Docker not used; *agent-reported*): `npm run ci` on 0.3.4 and on a 0.4.0 tarball: 16 files, 191 tests each. Logs: `packages/_work/_test-logs/health-03-*`.
+
 
 ## Branch `fix/hardening-2026-11-20` (2026-11-21)
 

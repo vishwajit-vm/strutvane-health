@@ -1,5 +1,8 @@
-import { sql } from '@strutvane/framework/database'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { replayInSandbox, sql } from '@strutvane/framework/database'
 import { describe, expect, it } from 'vitest'
+import { MIGRATION_FILE_NAME, MIGRATION_SOURCE } from '../../src/history/migration-stub.ts'
 import {
   DatabaseResultStore,
   MAX_HISTORY_ROWS,
@@ -7,7 +10,7 @@ import {
   RESULTS_TABLE,
 } from '../../src/history/store.ts'
 import { createReport, type HealthReport } from '../../src/report.ts'
-import { migrateHealthTable, sqliteConnection } from '../helpers.ts'
+import { migrateHealthTable, sqliteConnection, tempDir } from '../helpers.ts'
 
 const T0 = Date.UTC(2026, 10, 18, 10, 0, 0)
 
@@ -51,6 +54,17 @@ describe('the shipped migration (real sandbox + runner on SQLite)', () => {
       'duration_ms',
       'ran_at',
     ])
+  })
+
+  it('creates an internal, global table (no generated API or screen; one table per app)', async () => {
+    const dir = join(tempDir('health-replay-'), 'database', 'migrations')
+    mkdirSync(dir, { recursive: true })
+    writeFileSync(join(dir, MIGRATION_FILE_NAME), MIGRATION_SOURCE)
+    const replay = await replayInSandbox(dir, { timeoutMs: 60_000 })
+    const table = replay.state.tables.find((t) => t.name === RESULTS_TABLE)
+    expect(table?.internal).toBe(true)
+    expect(table?.global).toBe(true)
+    expect(table?.columns.some((column) => column.tenant === true)).toBe(false)
   })
 })
 
