@@ -1,5 +1,11 @@
 # @strutvane/health
 
+## 0.2.1
+
+### Patch Changes
+
+- Works with `@strutvane/framework` 0.5: the peer dependency and `strutvane.compat` now accept `^0.5.0` as well, so the 0.5 CLI installs the package (`node strut add health`, or `npm install @strutvane/health` then `node strut install:health`). The tests now run against framework 0.5.0. No code changes.
+
 ## 0.2.0
 
 ### Minor Changes
