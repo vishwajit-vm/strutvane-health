@@ -1,6 +1,6 @@
 # @strutvane/health
 
-> **Status: unreleased successor of `0.2.0-next.1`.** Built and tested against `@strutvane/framework` 0.3.4 (npm) and 0.4.0. The released `0.2.0-next.1` only accepts framework 0.2.
+> **Status:** works with `@strutvane/framework` 0.3, 0.4 and 0.5; its tests run against 0.5.0 (npm). Releases before `0.2.0` only accept framework 0.2.
 
 Application health checks for [Strutvane](https://github.com/vishwajit-vm/strutvane) apps, in the spirit of Spatie's Laravel Health:
 
@@ -13,16 +13,17 @@ Application health checks for [Strutvane](https://github.com/vishwajit-vm/strutv
 | | |
 |---|---|
 | Package | `@strutvane/health` |
-| Needs | Node ≥ 24.3, npm ≥ 11.19, `@strutvane/framework` `^0.3.0 || ^0.4.0` (peer) |
+| Needs | Node ≥ 24.3, npm ≥ 11.19, `@strutvane/framework` `^0.3.0 || ^0.4.0 || ^0.5.0` (peer) |
 | License | MIT |
 
 ## Install
 
 ```bash
-npm install @strutvane/health
-node strut add health        # `node strut install:health` once the framework ships it
+node strut add health        # installs the package and runs its installer
 node strut migrate           # creates the health_check_results table (internal: no generated API or screen)
 ```
+
+With framework 0.5 or later, `npm install @strutvane/health` followed by `node strut install:health` does the same as `node strut add health`; framework 0.3 and 0.4 have only `node strut add`.
 
 The installer:
 
