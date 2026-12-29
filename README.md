@@ -1,5 +1,9 @@
 # @strutvane/health
 
+[![npm](https://img.shields.io/npm/v/@strutvane/health)](https://www.npmjs.com/package/@strutvane/health)
+
+**npm:** [`@strutvane/health`](https://www.npmjs.com/package/@strutvane/health) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **Docs:** [strutvane-docs.vercel.app](https://strutvane-docs.vercel.app/)
+
 > **Status:** works with `@strutvane/framework` 0.3, 0.4 and 0.5; its tests run against 0.5.0 (npm). Releases before `0.2.0` only accept framework 0.2.
 
 Application health checks for [Strutvane](https://github.com/vishwajit-vm/strutvane) apps, in the spirit of Spatie's Laravel Health:
