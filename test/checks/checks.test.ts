@@ -341,11 +341,18 @@ describe('storage', () => {
 
   it('reports a disk that fails to write or reads back garbage', async () => {
     const disk = createMemoryDisk({ name: 'local' })
-    const failing = { ...disk, put: async () => Promise.reject(new Error('quota exceeded')) }
-    const lying = {
-      ...disk,
-      get: async () => new Response('garbage').body as ReadableStream<Uint8Array>,
-    }
+    // Framework 0.8's memory disk has no own enumerable methods, so `{ ...disk }` copies none of
+    // them: override one method through a proxy instead.
+    const overriding = (name: 'put' | 'get', method: unknown) =>
+      new Proxy(disk, {
+        get: (target, property, receiver) =>
+          property === name ? method : Reflect.get(target, property, receiver),
+      })
+    const failing = overriding('put', async () => Promise.reject(new Error('quota exceeded')))
+    const lying = overriding(
+      'get',
+      async () => new Response('garbage').body as ReadableStream<Uint8Array>,
+    )
     for (const [bad, pattern] of [
       [failing, /quota exceeded/],
       [lying, /different value/],
