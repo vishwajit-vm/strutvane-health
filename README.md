@@ -17,7 +17,7 @@ Application health checks for [Strutvane](https://github.com/vishwajit-vm/strutv
 | | |
 |---|---|
 | Package | `@strutvane/health` |
-| Needs | Node ≥ 24.3, npm ≥ 11.19, `@strutvane/framework` `^0.3.0 || ^0.4.0 || ^0.5.0 || ^0.6.0` (peer) |
+| Needs | Node ≥ 24.3, npm ≥ 11.19, `@strutvane/framework` `^0.3.0 || ^0.4.0 || ^0.5.0 || ^0.6.0 || ^0.7.0` (peer) |
 | License | MIT © Vishwajit Mall |
 
 ## Install
