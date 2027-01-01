@@ -18,7 +18,7 @@ Application health checks for [Strutvane](https://github.com/vishwajit-vm/strutv
 |---|---|
 | Package | `@strutvane/health` |
 | Needs | Node ≥ 24.3, npm ≥ 11.19, `@strutvane/framework` `^0.3.0 || ^0.4.0 || ^0.5.0 || ^0.6.0` (peer) |
-| License | MIT |
+| License | MIT © Vishwajit Mall |
 
 ## Install
 
@@ -225,3 +225,9 @@ The tests run on real engines:
 - a real booted `Application` for the endpoint;
 - the framework's CLI runner for the commands;
 - the devkit installer on a skeleton-shaped app.
+
+## Author
+
+Strutvane is created and maintained by **Vishwajit Mall** — [@vishwajitvm](https://github.com/vishwajitvm) · vishwajitmall50@gmail.com
+
+Trademarks: see [TRADEMARKS.md](TRADEMARKS.md).
