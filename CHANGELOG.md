@@ -1,5 +1,11 @@
 # @strutvane/health
 
+## 0.2.5
+
+### Patch Changes
+
+- 3ec51e8: The npm package now includes CHANGELOG.md, so the upgrade steps for each version can be read in `node_modules` and on npmjs.com (strutvane-tooling#25).
+
 ## 0.2.4
 
 ### Patch Changes
